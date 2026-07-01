@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0d1117;
+    color:#f1f1f1;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+
+::-webkit-scrollbar-thumb{
+    background:#3b82f6;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-track{
+    background:#111827;
+}
+
+/* Header */
+
+header{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    background:
+    radial-gradient(circle at top,#2563eb 0%,transparent 40%),
+    #0d1117;
+}
+
+/* Profile Picture */
+
+.profile-pic{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    overflow:hidden;
+    border:5px solid #3b82f6;
+    box-shadow:0 0 30px rgba(37,99,235,.5);
+    margin-bottom:25px;
+    transition:.3s;
+}
+
+.profile-pic:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 40px rgba(37,99,235,.8);
+}
+
+.profile-pic img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+header h1{
+    font-size:60px;
+    color:white;
+}
+
+header p{
+    margin-top:15px;
+    color:#cbd5e1;
+    font-size:20px;
+}
+
+header button{
+    margin-top:35px;
+}
+
+/* Navigation */
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    display:flex;
+    justify-content:center;
+    gap:40px;
+
+    background:rgba(17,24,39,.8);
+    backdrop-filter:blur(15px);
+
+    padding:18px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+nav a{
+    color:#d1d5db;
+    text-decoration:none;
+    transition:.3s;
+    font-weight:600;
+}
+
+nav a:hover{
+    color:#60a5fa;
+}
+
+/* Sections */
+
+section{
+    max-width:1100px;
+    margin:auto;
+    padding:90px 25px;
+}
+
+h2{
+    color:#60a5fa;
+    font-size:35px;
+    margin-bottom:30px;
+}
+
+/* Cards */
+
+.card{
+    background:#161b22;
+    border:1px solid #30363d;
+    border-radius:18px;
+    padding:30px;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 35px rgba(0,0,0,.4);
+}
+
+/* Skills */
+
+.skills{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.skill-box{
+    background:#161b22;
+    border-radius:18px;
+    padding:30px;
+    border:1px solid #30363d;
+    transition:.3s;
+}
+
+.skill-box:hover{
+    transform:translateY(-8px);
+    border-color:#3b82f6;
+}
+
+.skill-box h3{
+    color:#60a5fa;
+    margin-bottom:15px;
+}
+
+/* Gallery */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.gallery-item{
+    background:#161b22;
+    border-radius:18px;
+    overflow:hidden;
+    border:1px solid #30363d;
+    transition:.3s;
+}
+
+.gallery-item:hover{
+    transform:translateY(-8px);
+    border-color:#3b82f6;
+}
+
+.gallery-item img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    background:#222;
+}
+
+.gallery-item h3{
+    color:#60a5fa;
+    padding:20px 20px 10px;
+}
+
+.gallery-item p{
+    padding:0 20px 20px;
+    color:#d1d5db;
+}
+
+/* Contact */
+
+.contact p{
+    margin:18px 0;
+    font-size:18px;
+}
+
+.contact a{
+    color:#60a5fa;
+    text-decoration:none;
+}
+
+.contact a:hover{
+    text-decoration:underline;
+}
+
+/* Button */
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:14px 30px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+button:hover{
+    background:#1d4ed8;
+    transform:translateY(-3px);
+}
+
+/* Footer */
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:#111827;
+    color:#94a3b8;
+}
+
+/* Animation */
+
+.fade{
+    animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+
+from{
+opacity:0;
+transform:translateY(30px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+header h1{
+    font-size:42px;
+}
+
+header p{
+    font-size:18px;
+}
+
+.profile-pic{
+    width:150px;
+    height:150px;
+}
+
+nav{
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+<div class="profile-pic">
+    <img src="profile.jpg" alt="Profile Picture">
+</div>
+
+<h1>Your Name</h1>
+
+<p>Student • Graphic Designer • Video Editor • Beginner Programmer</p>
+
+<a href="#about">
+<button>Explore Portfolio</button>
+</a>
+
+</header>
+
+<nav>
+
+<a href="#about">About</a>
+
+<a href="#skills">Skills</a>
+
+<a href="#achievements">Achievements</a>
+
+<a href="#contact">Contact</a>
+
+</nav>
+
+<section id="about" class="fade">
+
+<h2>About Me</h2>
+
+<div class="card">
+
+<p>
+
+Hello! I'm a passionate learner who enjoys creating digital designs,
+editing videos, and exploring programming.
+
+I continuously improve my skills through practice and real-world
+projects.
+
+I enjoy building creative websites, editing engaging videos, and
+designing graphics that leave an impact.
+
+</p>
+
+</div>
+
+</section>
+
+<section id="skills" class="fade">
+
+<h2>My Skills</h2>
+
+<div class="skills">
+
+<div class="skill-box">
+<h3>🎨 Adobe Photoshop</h3>
+<p>
+Creating posters, banners, social media graphics,
+photo manipulation and branding materials.
+</p>
+</div>
+
+<div class="skill-box">
+<h3>🎬 CapCut</h3>
+<p>
+Editing videos with transitions,
+effects, subtitles and cinematic edits.
+</p>
+</div>
+
+<div class="skill-box">
+<h3>💻 HTML & CSS</h3>
+<p>
+Building responsive websites while
+continuously learning web development.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="achievements" class="fade">
+
+<h2>Achievements & Certificates</h2>
+
+<div class="gallery">
+
+<div class="gallery-item">
+<img src="badge1.png" alt="">
+<h3>🏆Ethical Hacker Certificate</h3>
+<p>Successfully completed an Ethical Hacking program, demonstrating knowledge of cybersecurity fundamentals, penetration testing concepts, and ethical security practices.
+</p>
+</div>
+
+<div class="gallery-item">
+<img src="badge2.png" alt="">
+<h3>🥇 Ethical Hacking Badge</h3>
+<p>Earned an Ethical Hacking badge by demonstrating knowledge of cybersecurity fundamentals, penetration testing concepts, and ethical security practices.
+</p>
+</div>
+
+<div class="gallery-item">
+<img src="badge3.png" alt="">
+<h3>🎖 Data Science Badge</h3>
+<p>Earned a Data Science badge by demonstrating knowledge of data analysis, visualization, statistical methods, and machine learning fundamentals.
+</p>
+</div>
+
+<div class="gallery-item">
+<img src="badge4.png" alt="">
+<h3>🏅 Sybersecurity Badge</h3>
+<p>Earned a Cybersecurity badge by demonstrating knowledge of cybersecurity fundamentals, risk management, and security best practices.
+</p>
+</div>
+
+<div class="gallery-item">
+<img src="badge5.png" alt="">
+<h3>⭐ Data Science Certificate</h3>
+<p>Successfully completed a Data Science program, demonstrating knowledge of data analysis, visualization, statistical methods, and machine learning fundamentals.
+</p>
+</div>
+
+<div class="gallery-item">
+<img src="badge6.png" alt="">
+<h3>📜 Cybersecurity Certificate</h3>
+<p>Successfully completed a Cybersecurity program, building practical skills in protecting systems, identifying security threats, and applying core cybersecurity principles.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="contact" class="fade">
+
+<h2>Contact Me</h2>
+
+<div class="card contact">
+
+<p>
+📧
+<strong>Email:</strong><br>
+<a href="mailto:cyruzjr1205@gmail.com">
+cyruzjr1205@gmail.com
+</a>
+</p>
+
+<p>
+📘
+<strong>Facebook:</strong><br>
+<a href="https://www.facebook.com/cyruz.saguiped" target="_blank">
+facebook.com/cyruz.saguiped
+</a>
+</p>
+
+<p>
+💻
+<strong>GitHub:</strong><br>
+<a href="https://github.com/CyrusSag12345" target="_blank">
+github.com/CyrusSag12345
+</a>
+</p>
+
+<br>
+
+<button>Hire Me</button>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Your Name • All Rights Reserved
+
+</footer>
+
+</body>
+</html>
